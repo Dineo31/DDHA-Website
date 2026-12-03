@@ -23,8 +23,7 @@ if (form) {
       password: document.getElementById('password').value
     });
         if (error) {
-      msg.textContent = error.message;
-      return;
+      msg.textContent = 'v2: ' + error.message;
         }
     }
     try {
