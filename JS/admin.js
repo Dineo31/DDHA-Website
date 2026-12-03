@@ -4,10 +4,11 @@ const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
 async function api(path) {
   const { data } = await sb.auth.getSession();
   const token = data.session?.access_token;
-  const res = await fetch(cfg.API_BASE + path, {
+  const url = cfg.API_BASE + path;
+  const res = await fetch(url, {
     headers: { Authorization: 'Bearer ' + token }
   });
-  if (!res.ok) throw new Error('API ' + res.status);
+  if (!res.ok) throw new Error('API ' + res.status + ' at ' + url);
   return res.json();
 }
 
