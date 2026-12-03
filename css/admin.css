@@ -1,15 +1,15 @@
 * { 
   box-sizing: border-box; }
-
+  
 body { 
   margin: 0; 
-  font-family: system-ui, sans-serif; 
+  font-family: system-ui, sans-serif;
   background: #f3f4f6;
   display: flex; 
   min-height: 100vh; 
   align-items: center; 
   justify-content: center; }
-
+  
 .card { 
   background: #fff; 
   width: 100%; 
@@ -18,12 +18,12 @@ body {
   padding: 24px; 
   border-radius: 12px; 
   box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-
+  
 label { 
   display: block; 
   margin-top: 14px; 
   font-size: 14px; }
-
+  
 input { 
   width: 100%; 
   padding: 12px; 
@@ -31,6 +31,7 @@ input {
   font-size: 16px;
   border: 1px solid #ccc; 
   border-radius: 8px; }
+  
 button { 
   width: 100%; 
   margin-top: 20px; 
@@ -38,9 +39,43 @@ button {
   font-size: 16px;
   border: 0; 
   border-radius: 8px; 
-  background: #1d4ed8; 
-  color: #fff; }
+  background: #1d4ed8; color: #fff; }
 
 #message { 
   color: #b91c1c; 
   min-height: 1.2em; }
+
+.topbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  padding: 14px 16px; 
+  background: #1d4ed8; 
+  color: #fff; }
+  
+.link { 
+  background: none; 
+  border: 0; 
+  color: #fff; 
+  text-decoration: underline;
+  width: auto; 
+  margin: 0; 
+  padding: 0; 
+  font-size: 14px; }
+  
+.page { 
+  padding: 16px; 
+  max-width: 700px; 
+  margin: 0 auto; }
+  
+.panel { 
+  background: #fff; 
+  padding: 16px; 
+  border-radius: 12px; 
+  margin-bottom: 12px; }
+  
+.empty { 
+  color: #6b7280; }
+  
+body.dashboard { 
+  display: block; }
