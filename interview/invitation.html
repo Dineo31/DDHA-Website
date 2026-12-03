@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <main class="card">
+  <h1>Interview Invitation</h1>
+  <p>Please confirm your name to request entry.</p>
+  <label for="name">Your full name</label>
+  <input id="name" type="text" required>
+  <button id="requestBtn">Request to join</button>
+  <p id="status"></p>
+</main>
+
+<div id="consent" class="overlay" hidden>
+  <div class="card">
+    <h2>Interview recording notice</h2>
+    <p>This interview will be recorded in audio format for the Agency's interview records and future reference.</p>
+    <p>By continuing, you acknowledge that your voice and statements may be recorded and stored securely in accordance with the Agency's recording and privacy policy.</p>
+    <p>You may cancel if you do not agree.</p>
+    <button id="cancelBtn" class="secondary">Cancel</button>
+    <button id="acceptBtn">Accept &amp; continue</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="../css/interview.css">
+<script src="../JS/interview.js"></script>
+</body>
+
+</html>
