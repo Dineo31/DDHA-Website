@@ -17,22 +17,23 @@ if (form) {
   const msg = document.getElementById('message');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    msg.textContent = 'Signing in… (the first sign-in can take up to a minute)';
+    msg.textContent = 'v3: signing in…';
+
     const { error } = await sb.auth.signInWithPassword({
       email: document.getElementById('email').value.trim(),
       password: document.getElementById('password').value
     });
-            if (error) {
-      msg.textContent = error.message;
+    if (error) {
+      msg.textContent = 'v3 STAGE 1 (Supabase login): ' + error.message;
       return;
-            }
     }
+
+    msg.textContent = 'v3: login OK, checking Agency access…';
     try {
       await api('/api/auth/me');
       location.href = 'dashboard.html';
-    } catch {
-      await sb.auth.signOut();
-      msg.textContent = 'This account is not authorised for the Agency dashboard.';
+    } catch (err) {
+      msg.textContent = 'v3 STAGE 2 (backend check): ' + err.message;
     }
   });
 }
