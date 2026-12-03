@@ -8,7 +8,10 @@ async function api(path) {
   const res = await fetch(url, {
     headers: { Authorization: 'Bearer ' + token }
   });
-  if (!res.ok) throw new Error('API ' + res.status + ' at ' + url);
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error('API ' + res.status + ' ' + body);
+  }
   return res.json();
 }
 
