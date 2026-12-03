@@ -22,9 +22,10 @@ if (form) {
       email: document.getElementById('email').value.trim(),
       password: document.getElementById('password').value
     });
-        if (error) {
-      msg.textContent = 'v2: ' + error.message;
-        }
+            if (error) {
+      msg.textContent = error.message;
+      return;
+            }
     }
     try {
       await api('/api/auth/me');
