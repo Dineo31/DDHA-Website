@@ -4,7 +4,7 @@ const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
 async function api(path) {
   const { data } = await sb.auth.getSession();
   const token = data.session?.access_token;
-  const url = cfg.API_BASE + path;
+  const url = cfg.API_BASE.replace(/\/+$/, '') + path;
   const res = await fetch(url, {
     headers: { Authorization: 'Bearer ' + token }
   });
