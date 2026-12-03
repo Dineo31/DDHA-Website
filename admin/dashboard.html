@@ -7,7 +7,19 @@
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
-  <h1>Agency Login</h1>
+  <header class="topbar">
+  <strong>DDHA Interviews</strong>
+  <span><span id="agentName"></span> · <button id="logoutBtn" class="link">Log out</button></span>
+  </header>
+  
+  <main id="dash" class="page" hidden>
+    <section class="panel"><h2>Upcoming interviews</h2><p class="empty">None yet.</p></section>
+    <section class="panel"><h2>Pending approvals</h2><p class="empty">None yet.</p></section>
+    <section class="panel"><h2>Recent recordings</h2><p class="empty">None yet.</p></section>
+  </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../JS/config.js"></script>
   <script src="../JS/admin.js"></script>
 </body>
 </html>
