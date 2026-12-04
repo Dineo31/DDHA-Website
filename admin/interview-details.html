@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule Interview | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dashboard" data-page="details">
+<header class="topbar">
+  <strong>DDHA Interviews</strong>
+  <span><span id="agentName"></span> · <button id="logoutBtn" class="link">Log out</button></span>
+</header>
+<p id="pageError" class="error"></p>
+
+<main id="page" class="page" hidden>
+  <a href="dashboard.html">← Back to dashboard</a>
+
+  <section class="panel">
+    <h2 id="ivTitle">Interview</h2>
+    <div id="ivWhen"></div>
+    <div id="ivCap" class="note"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Invite someone</h2>
+    <form id="inviteForm">
+      <label for="inviteeName">Full name</label>
+      <input id="inviteeName" type="text" maxlength="100" required>
+      <label for="inviteeRole">Role</label>
+      <select id="inviteeRole">
+        <option value="employer">Employer</option>
+        <option value="candidate">Potential employee</option>
+      </select>
+      <button type="submit" id="inviteBtn">Create invitation link</button>
+      <p id="inviteMsg" class="error" role="alert"></p>
+    </form>
+
+    <div id="linkBox" class="item" hidden>
+      <strong>Invitation link</strong>
+      <p class="note">Shown only once. Copy it now and send it by WhatsApp or email.</p>
+      <input id="linkField" type="text" readonly>
+      <div class="actions"><button id="copyBtn" type="button">Copy link</button></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Invitations</h2>
+    <div id="inviteList"><p class="empty">Loading…</p></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/config.js"></script>
+<script src="../JS/admin.js"></script>
+<script src="../JS/invitations.js"></script>
+</body>
+</html>
