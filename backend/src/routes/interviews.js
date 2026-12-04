@@ -101,6 +101,10 @@ router.post('/', wrap(async (req, res) => {
     .single();
   if (error) throw error;
 
+    await supabase.from('invitations')
+    .update({ expires_at: values.scheduled_end })
+    .eq('interview_id', existing.id)
+    .in('status', ['pending', 'opened']);
   await logEvent(data.id, req.agent.id, 'interview_created', { title: data.title });
   res.status(201).json({ interview: data });
 }));
