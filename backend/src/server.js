@@ -3,8 +3,10 @@ import cors from 'cors';
 import { supabase } from './supabase.js';
 import authRoutes from './routes/auth.js';
 import interviewRoutes from './routes/interviews.js';
+import invitationRoutes from './routes/invitations.js';
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json());
 
 const allowed = (process.env.ALLOWED_ORIGIN || '').split(',').filter(Boolean);
@@ -27,6 +29,7 @@ app.get('/health/db', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/interviews', interviewRoutes);
+app.use('/api', invitationRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Listening on ' + PORT));
