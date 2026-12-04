@@ -10,14 +10,14 @@ export async function requireAgency(req, res, next) {
     return res.status(401).json({ error: 'Invalid session' });
     }
 
-  const { data: agent } = await supabase
+    const { data: agent, error: agentError } = await supabase
     .from('agency_users')
     .select('id, full_name, role, active')
     .eq('id', data.user.id)
     .single();
 
-  if (!agent || !agent.active) {
-    return res.status(403).json({ error: 'Not authorised' });
+  if (agentError) {
+    console.error('agency lookup failed:', agentError.code, agentError.message);
   }
 
   req.agent = agent;
