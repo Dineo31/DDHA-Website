@@ -129,7 +129,11 @@ async function loadInterviews() {
         }
       });
 
-      actions.append(edit, cancel);
+            const manage = document.createElement('a');
+      manage.href = 'interview-details.html?id=' + encodeURIComponent(iv.id);
+      manage.textContent = 'Invitations';
+
+      actions.append(manage, edit, cancel);
       card.append(title, badge, when, cap, actions);
       list.append(card);
     }
