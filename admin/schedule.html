@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule Interview | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dashboard" data-page="schedule">
+<header class="topbar">
+  <strong>DDHA Interviews</strong>
+  <span><span id="agentName"></span> · <button id="logoutBtn" class="link">Log out</button></span>
+</header>
+<p id="pageError" class="error"></p>
+
+<main id="page" class="page" hidden>
+  <a href="dashboard.html">← Back to dashboard</a>
+  <section class="panel">
+    <h2 id="formTitle">Schedule an interview</h2>
+    <form id="interviewForm">
+      <label for="title">Interview title</label>
+      <input id="title" type="text" maxlength="150" required
+             placeholder="Domestic Worker Interview – Employer A">
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="3" maxlength="1000"></textarea>
+
+      <label for="date">Interview date</label>
+      <input id="date" type="date" required>
+
+      <label for="startTime">Start time (Lesotho time)</label>
+      <input id="startTime" type="time" required>
+
+      <label for="endTime">End time</label>
+      <input id="endTime" type="time" required>
+
+      <label for="maxParticipants">Maximum participants (including the Agency host)</label>
+      <input id="maxParticipants" type="number" min="2" max="20" value="5" required>
+
+      <p class="note">Recording: audio only (fixed project setting)</p>
+      <button type="submit" id="saveBtn">Save interview</button>
+      <p id="message" class="error" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/config.js"></script>
+<script src="../JS/admin.js"></script>
+</body>
+</html>
