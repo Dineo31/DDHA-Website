@@ -79,3 +79,65 @@ button {
   
 body.dashboard { 
   display: block; }
+
+textarea { 
+  width: 100%; 
+  padding: 12px; 
+  margin-top: 4px; 
+  font-size: 16px;
+  font-family: inherit; 
+  border: 1px solid #ccc; 
+  border-radius: 8px; }
+
+.error { 
+  color: #b91c1c; 
+  padding: 0 16px; 
+  min-height: 1.2em; }
+
+.note { 
+  color: #6b7280; 
+  font-size: 14px; }
+
+.btn { 
+  display: inline-block; 
+  background: #1d4ed8; 
+  color: #fff; 
+  padding: 12px 16px;
+  border-radius: 8px; 
+  text-decoration: none; 
+  margin-bottom: 12px; }
+
+.item { 
+  border: 1px solid #e5e7eb; 
+  border-radius: 10px; 
+  padding: 12px; 
+  margin-top: 10px; }
+
+.badge { 
+  display: inline-block; 
+  font-size: 12px; 
+  padding: 2px 8px; 
+  border-radius: 99px;
+  background: #e5e7eb; 
+  margin-left: 6px; }
+
+.badge.open { 
+  background: #bbf7d0; }
+
+.actions { 
+  margin-top: 10px; }
+
+.actions button, .actions a { 
+  display: inline-block; 
+  width: auto; 
+  margin: 0 8px 0 0;
+  padding: 8px 12px; 
+  font-size: 14px; 
+  border-radius: 8px; 
+  border: 0;
+  background: #1d4ed8; 
+  color: #fff; 
+  text-decoration: none; }
+
+.actions button.danger { 
+  background: #b91c1c; }
