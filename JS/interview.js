@@ -32,8 +32,11 @@ if (inviteInfo) {
       pollTimer = setInterval(refresh, 15000);
     } else if (st === 'approved') {
       form.hidden = true;
-      status.textContent =
-        'You have been approved ✓. The waiting room will open on this page when the interview starts.';
+            status.textContent = 'You have been approved ✓. ';
+      const toRoom = document.createElement('a');
+      toRoom.href = 'room.html#' + token;
+      toRoom.textContent = 'Go to the waiting room';
+      status.append(toRoom);
     } else if (st === 'rejected') {
       form.hidden = true;
       status.textContent = 'Your request was declined. Please contact the Agency.';
