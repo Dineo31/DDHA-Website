@@ -119,6 +119,10 @@ router.post('/invitations/:id/revoke', requireAgency, wrap(async (req, res) => {
   if (error) throw error;
 
   await logEvent(inv.interview_id, 'agency', req.agent.id, 'invitation_revoked',
+  await supabase.from('join_requests')
+    .update({ status: 'cancelled' })
+    .eq('invitation_id', inv.id)
+    .eq('status', 'pending');              
     { invitation_id: inv.id });
   res.json({ ok: true });
 }));
