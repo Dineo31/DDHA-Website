@@ -14,13 +14,17 @@
   <p id="roomStatus">Checking your invitation…</p>
   <button id="joinBtn" hidden>Join the call</button>
 
-  <div id="callUI" hidden>
+    <div id="callUI" hidden>
     <p>Call status: <strong id="callState"></strong></p>
+    <p id="callNote" class="note"></p>
     <button id="soundBtn" hidden>Tap to enable sound</button>
+    <div id="videos" class="videos"></div>
     <div id="people"></div>
     <button id="micBtn" type="button">Mute</button>
+    <button id="camBtn" type="button">Camera on</button>
+    <button id="dataBtn" type="button" class="secondary">Audio-only mode</button>
     <button id="leaveBtn" type="button" class="secondary">Leave call</button>
-  </div>
+    </div>
   <p id="note" class="error"></p>
 </main>
 
