@@ -10,7 +10,10 @@
     return;
   }
 
-  const ui = { list: el('people'), state: el('callState'), mic: el('micBtn'), sound: el('soundBtn') };
+  const ui = {
+    list: el('people'), state: el('callState'), mic: el('micBtn'), sound: el('soundBtn'),
+    cam: el('camBtn'), data: el('dataBtn'), note: el('callNote'), videos: el('videos')
+  };
   const STATUS = {
     approved: 'Not arrived yet',
     waiting: 'In the waiting room',
