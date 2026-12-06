@@ -133,7 +133,14 @@ async function loadInterviews() {
       manage.href = 'interview-details.html?id=' + encodeURIComponent(iv.id);
       manage.textContent = 'Invitations';
 
-      actions.append(manage, edit, cancel);
+            actions.append(manage, edit);
+      if (iv.open_now || iv.status === 'live') {
+        const room = document.createElement('a');
+        room.href = 'interview-room.html?id=' + encodeURIComponent(iv.id);
+        room.textContent = 'Open room';
+        actions.append(room);
+      }
+      actions.append(cancel);
       card.append(title, badge, when, cap, actions);
       list.append(card);
     }
