@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Room | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/interview.css">
+</head>
+<body data-page="room">
+<main class="card">
+  <h1 id="title">Interview</h1>
+  <p id="when"></p>
+  <p id="roomStatus">Checking your invitation…</p>
+  <button id="joinBtn" hidden>Join the call</button>
+
+  <div id="callUI" hidden>
+    <p>Call status: <strong id="callState"></strong></p>
+    <button id="soundBtn" hidden>Tap to enable sound</button>
+    <div id="people"></div>
+    <button id="micBtn" type="button">Mute</button>
+    <button id="leaveBtn" type="button" class="secondary">Leave call</button>
+  </div>
+  <p id="note" class="error"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.21.0/dist/livekit-client.umd.min.js"></script>
+<script src="../JS/config.js"></script>
+<script src="../JS/call.js"></script>
+<script src="../JS/room.js"></script>
+</body>
+</html>
