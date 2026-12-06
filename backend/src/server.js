@@ -5,6 +5,7 @@ import authRoutes from './routes/auth.js';
 import interviewRoutes from './routes/interviews.js';
 import invitationRoutes from './routes/invitations.js';
 import joinRequestRoutes from './routes/joinRequests.js';
+import roomRoutes from './routes/rooms.js';
 
 const app = express();
 app.set('trust proxy', 1);
