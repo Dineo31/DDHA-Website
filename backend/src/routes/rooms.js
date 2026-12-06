@@ -49,7 +49,7 @@ router.get('/interviews/:id/room', requireAgency, wrap(async (req, res) => {
 
   const { data: parts, error } = await supabase
     .from('interview_participants')
-    .select('id, display_name, status, admitted_at, join_requests(invitations(invitee_role))')
+    .select('id, display_name, status, admitted_at, joined_at, left_at, join_requests(invitations(invitee_role))')
     .eq('interview_id', iv.id)
     .order('display_name');
   if (error) throw error;
@@ -62,6 +62,8 @@ router.get('/interviews/:id/room', requireAgency, wrap(async (req, res) => {
       display_name: p.display_name,
       status: p.status,
       admitted: !!p.admitted_at,
+      joined_at: p.joined_at,
+      left_at: p.left_at,
       role: one(one(p.join_requests)?.invitations)?.invitee_role || null
     }))
   });
@@ -90,7 +92,11 @@ router.post('/interviews/:id/join-as-host', requireAgency, wrap(async (req, res)
   if (iv.status !== 'live') {
     const { error } = await supabase
       .from('interviews')
-      .update({ status: 'live', host_user_id: req.agent.id })
+            .update({
+        status: 'live',
+        host_user_id: req.agent.id,
+        host_left_at: new Date().toISOString()
+      })
       .eq('id', iv.id).in('status', ['scheduled', 'open']);
     if (error) throw error;
     await logEvent(iv.id, 'agency', req.agent.id, 'interview_started');
