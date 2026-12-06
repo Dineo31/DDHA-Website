@@ -12,10 +12,12 @@
   <p id="loadState">Checking your invitation…</p>
   <div id="inviteInfo" hidden>
     <p><strong id="ivTitle"></strong><br><span id="ivWhen"></span></p>
-    <p>Please confirm your name to request entry.</p>
-    <label for="name">Your full name</label>
-    <input id="name" type="text" required>
-    <button id="requestBtn">Request to join</button>
+    <div id="requestForm">
+      <p>Please confirm your name to request entry.</p>
+      <label for="name">Your full name</label>
+      <input id="name" type="text" autocomplete="name" required>
+      <button id="requestBtn">Request to join</button>
+    </div>
     <p id="status"></p>
   </div>
 </main>
