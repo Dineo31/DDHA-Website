@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Room | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dashboard" data-page="hostroom">
+<header class="topbar">
+  <strong>DDHA Interviews</strong>
+  <span><span id="agentName"></span> · <button id="logoutBtn" class="link">Log out</button></span>
+</header>
+<p id="pageError" class="error"></p>
+
+<main id="page" class="page" hidden>
+  <a href="dashboard.html">← Back to dashboard</a>
+
+  <section class="panel">
+    <h2 id="ivTitle">Interview</h2>
+    <div id="ivWhen"></div>
+    <div id="ivState" class="note"></div>
+    <button id="startBtn">Start interview and join</button>
+  </section>
+
+  <section class="panel" id="callPanel" hidden>
+    <h2>Call</h2>
+    <p>Status: <strong id="callState"></strong></p>
+    <button id="soundBtn" hidden>Tap to enable sound</button>
+    <div id="people"></div>
+    <div class="actions">
+      <button id="micBtn" type="button">Mute</button>
+      <button id="leaveBtn" type="button" class="danger">Leave call</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Approved participants</h2>
+    <div id="waitList"><p class="empty">Nobody approved yet.</p></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.21.0/dist/livekit-client.umd.min.js"></script>
+<script src="../JS/config.js"></script>
+<script src="../JS/admin.js"></script>
+<script src="../JS/call.js"></script>
+<script src="../JS/hostroom.js"></script>
+</body>
+</html>
