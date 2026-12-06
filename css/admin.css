@@ -150,3 +150,31 @@ select {
   border: 1px solid #ccc; 
   border-radius: 8px; 
   background: #fff; }
+
+.videos { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px; 
+  margin: 10px 0; }
+
+.videos:empty { 
+  display: none; }
+
+.vtile { 
+  position: relative; }
+
+.vtile video { 
+  width: 100%; 
+  border-radius: 8px; 
+  background: #111; 
+  display: block; }
+
+.vtile span { 
+  position: absolute; 
+  left: 6px; 
+  bottom: 6px; 
+  color: #fff; 
+  font-size: 12px;
+  background: rgba(0,0,0,.55); 
+  padding: 2px 6px; 
+  border-radius: 6px; }
