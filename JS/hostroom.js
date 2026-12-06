@@ -19,20 +19,47 @@
     removed: 'Removed'
   };
   const ROLE = { employer: 'Employer', candidate: 'Potential employee' };
+  const timeOnly = (iso) => new Date(iso).toLocaleTimeString('en-GB', {
+    timeZone: TZ, hour: '2-digit', minute: '2-digit'
+  });
+  const base = '/api/interviews/' + encodeURIComponent(id);
   let inCall = false;
+
+  async function act(path, confirmText, body) {
+    if (confirmText && !confirm(confirmText)) return;
+    errBox.textContent = '';
+    try {
+      await api(base + path, {
+        method: 'POST',
+        body: body ? JSON.stringify(body) : undefined
+      });
+    } catch (err) {
+      errBox.textContent = err.message;
+    }
+    refresh();
+  }
+
+  function button(text, cls, onClick) {
+    const b = document.createElement('button');
+    b.textContent = text;
+    if (cls) b.className = cls;
+    b.addEventListener('click', onClick);
+    return b;
+  }
 
   async function refresh() {
     try {
-      const { interview: iv, participants } =
-        await api('/api/interviews/' + encodeURIComponent(id) + '/room');
+      const { interview: iv, participants } = await api(base + '/room');
 
       el('ivTitle').textContent = iv.title;
       el('ivWhen').textContent = fmt(iv.scheduled_start) + ' → ' + fmt(iv.scheduled_end);
       el('ivState').textContent = 'Status: ' + iv.status +
         (iv.window_open ? ' · room open' : ' · room opens ' + fmt(iv.opens_at));
+      el('liveControls').hidden = iv.status !== 'live';
       if (!inCall) {
         el('startBtn').textContent =
           iv.status === 'live' ? 'Rejoin the call' : 'Start interview and join';
+        el('startBtn').hidden = ['ended', 'cancelled'].includes(iv.status);
       }
 
       const list = el('waitList');
@@ -48,29 +75,39 @@
         const name = document.createElement('strong');
         name.textContent = p.display_name;
         const badge = document.createElement('span');
-        badge.className = 'badge' + (p.status === 'waiting' ? ' open' : '');
-        badge.textContent = p.admitted ? 'Admitted' : (STATUS[p.status] || p.status);
+        badge.className = 'badge' + (['waiting', 'connected'].includes(p.status) ? ' open' : '');
+        badge.textContent =
+          p.status === 'approved' && p.admitted ? 'Admitted' : (STATUS[p.status] || p.status);
         const role = document.createElement('div');
         role.className = 'note';
         role.textContent = ROLE[p.role] || '';
         card.append(name, badge, role);
 
-        if (!p.admitted && ['approved', 'waiting'].includes(p.status)) {
-          const actions = document.createElement('div');
-          actions.className = 'actions';
-          const admit = document.createElement('button');
-          admit.textContent = 'Admit';
-          admit.addEventListener('click', async () => {
-            errBox.textContent = '';
-            try {
-              await api('/api/interviews/' + encodeURIComponent(id) +
-                '/participants/' + p.id + '/admit', { method: 'POST' });
-            } catch (err) { errBox.textContent = err.message; }
-            refresh();
-          });
-          actions.append(admit);
-          card.append(actions);
+        const times = [];
+        if (p.joined_at) times.push('Joined ' + timeOnly(p.joined_at));
+        if (p.left_at) times.push('Left ' + timeOnly(p.left_at));
+        if (times.length) {
+          const t = document.createElement('div');
+          t.className = 'note';
+          t.textContent = times.join(' · ');
+          card.append(t);
         }
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        const pBase = '/participants/' + p.id;
+
+        if (!p.admitted && ['approved', 'waiting'].includes(p.status)) {
+          actions.append(button('Admit', '', () => act(pBase + '/admit')));
+        }
+        if (p.status === 'connected') {
+          actions.append(button('Mute', '', () => act(pBase + '/mute')));
+        }
+        if (p.status !== 'removed') {
+          actions.append(button('Remove', 'danger', () =>
+            act(pBase + '/remove', 'Remove ' + p.display_name + ' from this interview?')));
+        }
+        if (actions.children.length) card.append(actions);
         list.append(card);
       }
     } catch (err) {
@@ -83,8 +120,7 @@
     errBox.textContent = '';
     el('startBtn').disabled = true;
     try {
-      const { token, url } = await api(
-        '/api/interviews/' + encodeURIComponent(id) + '/join-as-host', { method: 'POST' });
+      const { token, url } = await api(base + '/join-as-host', { method: 'POST' });
       el('callPanel').hidden = false;
       const r = await Call.join({
         url,
@@ -117,8 +153,13 @@
   });
   el('soundBtn').onclick = () => Call.startAudio().catch(() => {});
   el('leaveBtn').onclick = () => {
-    if (confirm('Leave the call? The interview stays open until it is ended.')) Call.leave();
+    if (confirm('Leave the call? If you do not rejoin within 60 seconds, the interview will end for everyone.')) {
+      Call.leave();
+    }
   };
+  el('extendBtn').onclick = () => act('/extend', null, { minutes: 15 });
+  el('endBtn').onclick = () =>
+    act('/end', 'End the interview for everyone? This cannot be undone.');
 
   await refresh();
   setInterval(refresh, 5000);
