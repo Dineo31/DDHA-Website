@@ -33,6 +33,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/interviews', interviewRoutes);
 app.use('/api', invitationRoutes);
 app.use('/api', joinRequestRoutes);
+app.use('/api', roomRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Listening on ' + PORT));
