@@ -6,6 +6,9 @@ import interviewRoutes from './routes/interviews.js';
 import invitationRoutes from './routes/invitations.js';
 import joinRequestRoutes from './routes/joinRequests.js';
 import roomRoutes from './routes/rooms.js';
+import hostControlRoutes from './routes/hostControls.js';
+import webhookRoutes from './routes/webhooks.js';
+import { startSweeper } from './sweeper.js';
 
 const app = express();
 app.set('trust proxy', 1);
