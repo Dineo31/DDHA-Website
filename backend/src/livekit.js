@@ -1,4 +1,6 @@
-import { AccessToken } from 'livekit-server-sdk';
+import * as LK from 'livekit-server-sdk';
+
+const { AccessToken, TrackSource } = LK;
 
 export async function makeToken({ identity, name, room, host = false, metadata }) {
   const { LIVEKIT_API_KEY, LIVEKIT_API_SECRET } = process.env;
@@ -11,12 +13,18 @@ export async function makeToken({ identity, name, room, host = false, metadata }
     ttl: '2h',
     metadata: metadata || (host ? JSON.stringify({ role: 'host' }) : undefined)
   });
-  at.addGrant({
+
+  const grant = {
     roomJoin: true,
     room,
     canPublish: true,
     canSubscribe: true,
     canPublishData: host
-  });
+  };
+  // Microphone and camera only (no screen sharing)
+  if (TrackSource) {
+    grant.canPublishSources = [TrackSource.MICROPHONE, TrackSource.CAMERA];
+  }
+  at.addGrant(grant);
   return at.toJwt();
 }
