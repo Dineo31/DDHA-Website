@@ -103,7 +103,10 @@
   el('micBtn').onclick = () => Call.toggleMic().catch(() => {
     el('note').textContent = 'Could not change the microphone.';
   });
-  el('soundBtn').onclick = () => Call.startAudio().catch(() => {});
+    el('camBtn').onclick = () => Call.toggleCamera().catch(() => {
+    el('note').textContent = 'Could not start the camera. Check your browser permissions.';
+  });
+  el('dataBtn').onclick = () => Call.setAudioOnly(!Call.audioOnly);
   el('leaveBtn').onclick = () => Call.leave();
 
   if (!token) {
