@@ -195,5 +195,11 @@ async function setupScheduleForm() {
 
 // ---------- Start the right page ----------
 const pageName = document.body.dataset.page;
-if (pageName === 'dashboard') initPage().then((ok) => ok && loadInterviews());
+if (pageName === 'dashboard') {
+  initPage().then((ok) => {
+    if (!ok) return;
+    loadInterviews();
+    if (typeof loadApprovals === 'function') loadApprovals();
+  });
+}
 if (pageName === 'schedule') initPage().then((ok) => ok && setupScheduleForm());
