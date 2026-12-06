@@ -5,7 +5,10 @@
   const base = cfg.API_BASE.replace(/\/+$/, '');
   const token = location.hash.slice(1);
   const el = (id) => document.getElementById(id);
-  const ui = { list: el('people'), state: el('callState'), mic: el('micBtn'), sound: el('soundBtn') };
+  const ui = {
+    list: el('people'), state: el('callState'), mic: el('micBtn'), sound: el('soundBtn'),
+    cam: el('camBtn'), data: el('dataBtn'), note: el('callNote'), videos: el('videos')
+  };
   const fmt = (iso) => new Date(iso).toLocaleString('en-GB', {
     timeZone: 'Africa/Maseru', dateStyle: 'medium', timeStyle: 'short'
   });
