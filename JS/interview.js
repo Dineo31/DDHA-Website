@@ -1,14 +1,60 @@
 const inviteInfo = document.getElementById('inviteInfo');
 if (inviteInfo) {
   const cfg = window.DDHA_CONFIG;
+  const base = cfg.API_BASE.replace(/\/+$/, '');
   const loadState = document.getElementById('loadState');
   const status = document.getElementById('status');
   const consent = document.getElementById('consent');
+  const form = document.getElementById('requestForm');
+  const nameInput = document.getElementById('name');
   const token = location.hash.slice(1);
+  let pollTimer = null;
 
   const fmt = (iso) => new Date(iso).toLocaleString('en-GB', {
     timeZone: 'Africa/Maseru', dateStyle: 'medium', timeStyle: 'short'
   });
+
+  async function call(path, options) {
+    const res = await fetch(base + path, options);
+    const body = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, body };
+  }
+
+  const requestPath = () => '/api/invite/' + encodeURIComponent(token) + '/request';
+
+  function showState(request) {
+    const st = request ? request.status : null;
+    clearInterval(pollTimer);
+    if (st === 'pending') {
+      form.hidden = true;
+      status.textContent =
+        'Request sent. Waiting for the Agency to approve you. Please keep this page open.';
+      pollTimer = setInterval(refresh, 15000);
+    } else if (st === 'approved') {
+      form.hidden = true;
+      status.textContent =
+        'You have been approved ✓. The waiting room will open on this page when the interview starts.';
+    } else if (st === 'rejected') {
+      form.hidden = true;
+      status.textContent = 'Your request was declined. Please contact the Agency.';
+    } else {
+      form.hidden = false;
+      status.textContent = '';
+    }
+  }
+
+  async function refresh() {
+    try {
+      const r = await call(requestPath());
+      if (r.status === 404) {
+        clearInterval(pollTimer);
+        form.hidden = true;
+        status.textContent = 'This invitation is no longer valid.';
+      } else if (r.ok) {
+        showState(r.body.request);
+      }
+    } catch { /* try again on the next poll */ }
+  }
 
   (async () => {
     if (!token) {
@@ -17,39 +63,54 @@ if (inviteInfo) {
       return;
     }
     try {
-      const res = await fetch(
-        cfg.API_BASE.replace(/\/+$/, '') + '/api/invite/' + encodeURIComponent(token));
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      const r = await call('/api/invite/' + encodeURIComponent(token));
+      if (!r.ok) {
         loadState.textContent =
-          body.error || 'This invitation could not be checked. Please try again.';
+          r.body.error || 'This invitation could not be checked. Please try again.';
         return;
       }
-      document.getElementById('ivTitle').textContent = body.interview.title;
+      document.getElementById('ivTitle').textContent = r.body.interview.title;
       document.getElementById('ivWhen').textContent =
-        fmt(body.interview.scheduled_start) + ' → ' + fmt(body.interview.scheduled_end);
+        fmt(r.body.interview.scheduled_start) + ' → ' + fmt(r.body.interview.scheduled_end);
       loadState.hidden = true;
       inviteInfo.hidden = false;
+      await refresh();
     } catch {
       loadState.textContent =
         'Could not reach the server. It may be waking up. Please try again in a minute.';
     }
   })();
 
-  // Demo only for now: real join requests and consent saving come in the next step
   document.getElementById('requestBtn').onclick = () => {
-    if (!document.getElementById('name').value.trim()) {
-      status.textContent = 'Please enter your name.';
+    if (nameInput.value.trim().length < 2) {
+      status.textContent = 'Please enter your full name.';
       return;
     }
+    status.textContent = '';
     consent.hidden = false;
   };
+
   document.getElementById('cancelBtn').onclick = () => {
     consent.hidden = true;
     status.textContent = 'You must accept the recording notice to join.';
   };
-  document.getElementById('acceptBtn').onclick = () => {
-    consent.hidden = true;
-    status.textContent = 'Request sent. Waiting for Agency approval (demo only).';
+
+  document.getElementById('acceptBtn').onclick = async () => {
+    const btn = document.getElementById('acceptBtn');
+    btn.disabled = true;
+    try {
+      const r = await call(requestPath(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ display_name: nameInput.value, consent: true })
+      });
+      consent.hidden = true;
+      if (r.ok) showState(r.body.request);
+      else status.textContent = r.body.error || 'Something went wrong. Please try again.';
+    } catch {
+      consent.hidden = true;
+      status.textContent = 'Could not reach the server. Please try again.';
+    }
+    btn.disabled = false;
   };
-}
+  }
