@@ -47,15 +47,20 @@ function validate(body) {
   };
 }
 
+// Logging must never be able to break the action it is recording
 async function logEvent(interviewId, agentId, type, data = {}) {
-  const { error } = await supabase.from('interview_events').insert({
-    interview_id: interviewId,
-    actor_type: 'agency',
-    actor_id: agentId,
-    event_type: type,
-    event_data: data
-  });
-  if (error) console.error('event log failed:', error.message);
+  try {
+    const { error } = await supabase.from('interview_events').insert({
+      interview_id: interviewId,
+      actor_type: 'agency',
+      actor_id: agentId,
+      event_type: type,
+      event_data: data
+    });
+    if (error) console.error('event log failed:', error.message);
+  } catch (err) {
+    console.error('event log failed:', err.message);
+  }
 }
 
 function withOpenFlag(iv) {
@@ -101,10 +106,6 @@ router.post('/', wrap(async (req, res) => {
     .single();
   if (error) throw error;
 
-    await supabase.from('invitations')
-    .update({ expires_at: values.scheduled_end })
-    .eq('interview_id', existing.id)
-    .in('status', ['pending', 'opened']);
   await logEvent(data.id, req.agent.id, 'interview_created', { title: data.title });
   res.status(201).json({ interview: data });
 }));
@@ -124,6 +125,12 @@ router.patch('/:id', wrap(async (req, res) => {
   const { data, error } = await supabase
     .from('interviews').update(values).eq('id', existing.id).select().single();
   if (error) throw error;
+
+  // Keep invitation expiry in step with the interview's end time
+  await supabase.from('invitations')
+    .update({ expires_at: values.scheduled_end })
+    .eq('interview_id', existing.id)
+    .in('status', ['pending', 'opened']);
 
   await logEvent(existing.id, req.agent.id, 'interview_updated', values);
   res.json({ interview: data });
