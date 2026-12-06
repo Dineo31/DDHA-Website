@@ -154,7 +154,10 @@
   el('micBtn').onclick = () => Call.toggleMic().catch(() => {
     errBox.textContent = 'Could not change the microphone.';
   });
-  el('soundBtn').onclick = () => Call.startAudio().catch(() => {});
+  el('camBtn').onclick = () => Call.toggleCamera().catch(() => {
+    errBox.textContent = 'Could not start the camera. Check your browser permissions.';
+  });
+  el('dataBtn').onclick = () => Call.setAudioOnly(!Call.audioOnly);
   el('leaveBtn').onclick = () => {
     if (confirm('Leave the call? If you do not rejoin within 60 seconds, the interview will end for everyone.')) {
       Call.leave();
