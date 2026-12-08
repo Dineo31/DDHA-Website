@@ -37,6 +37,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/interviews', interviewRoutes);
 app.use('/api', invitationRoutes);
 app.use('/api', joinRequestRoutes);
+app.use('/api', recordingRoutes);
 app.use('/api', roomRoutes);
 app.use('/api', hostControlRoutes);
 app.use('/api', webhookRoutes);
