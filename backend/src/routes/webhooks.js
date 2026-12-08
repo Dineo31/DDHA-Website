@@ -9,7 +9,57 @@ const getReceiver = () =>
   (receiver ||= new WebhookReceiver(
     process.env.LIVEKIT_API_KEY, process.env.LIVEKIT_API_SECRET));
 
+async function handleEgress(event) {
+  const info = event.egressInfo;
+  if (!info?.egressId) return;
+
+  let { data: rec } = await supabase
+    .from('recordings').select('id, interview_id, status')
+    .eq('livekit_egress_id', info.egressId).maybeSingle();
+  if (!rec) {
+    // the webhook can beat our own database update; look once more
+    await new Promise((r) => setTimeout(r, 2000));
+    ({ data: rec } = await supabase
+      .from('recordings').select('id, interview_id, status')
+      .eq('livekit_egress_id', info.egressId).maybeSingle());
+  }
+  if (!rec || ['completed', 'failed'].includes(rec.status)) return;
+
+  // Egress status numbers: 1 active, 2 ending, 3 complete, 4+ failed/aborted/limit
+  const st = Number(info.status);
+  const nowIso = new Date().toISOString();
+  let update = null;
+  let eventType = null;
+
+  if (st === 1) {
+    update = { status: 'recording' };
+    eventType = 'recording_started';
+  } else if (st === 2) {
+    update = { status: 'processing' };
+  } else if (st === 3) {
+    const file = (info.fileResults && info.fileResults[0]) || info.file;
+    update = { status: 'completed', completed_at: nowIso };
+    if (file) {
+      update.duration_seconds = Math.round(Number(file.duration || 0) / 1e9);
+      update.size_bytes = Number(file.size || 0);
+    }
+    eventType = 'recording_completed';
+  } else if (st >= 4) {
+    update = {
+      status: 'failed',
+      error_message: String(info.error || 'Recording failed').slice(0, 500),
+      completed_at: nowIso
+    };
+    eventType = 'recording_failed';
+  }
+  if (!update) return;
+
+  await supabase.from('recordings').update(update).eq('id', rec.id);
+  if (eventType) await logEvent(rec.interview_id, 'system', null, eventType);
+}
+
 async function handle(event) {
+  if (event.event.startsWith('egress_')) return handleEgress(event);
   if (!['participant_joined', 'participant_left'].includes(event.event)) return;
   const roomName = event.room?.name;
   const identity = event.participant?.identity;
