@@ -19,6 +19,16 @@ create table interviews (
     check (status in ('scheduled','open','live','ended','cancelled')),
   created_by uuid references agency_users(id),
   created_at timestamptz not null default now()
+  alter table interviews add column host_left_at timestamptz;
+  alter table interviews add column recording_waived boolean not null default false;
+  alter table recordings add column error_message text;
+  alter table recordings add column size_bytes bigint;
+
+-- only one active recording per interview
+  create unique index one_active_recording on recordings(interview_id)
+  where status in ('starting','recording');
+  create unique index recordings_egress_unique on recordings(livekit_egress_id)
+  where livekit_egress_id is not null;
 );
 
 create table invitations (
