@@ -9,6 +9,7 @@ import roomRoutes from './routes/rooms.js';
 import hostControlRoutes from './routes/hostControls.js';
 import webhookRoutes from './routes/webhooks.js';
 import { startSweeper } from './sweeper.js';
+import recordingRoutes from './routes/recordings.js';
 
 const app = express();
 app.set('trust proxy', 1);
