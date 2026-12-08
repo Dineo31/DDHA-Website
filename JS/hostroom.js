@@ -138,6 +138,7 @@
         }
       });
       inCall = true;
+            if (typeof ensureRecording === 'function') ensureRecording();
       el('startBtn').hidden = true;
       if (r.micBlocked) {
         errBox.textContent =
