@@ -16,6 +16,18 @@
 <main id="page" class="page" hidden>
   <a href="dashboard.html">← Back to dashboard</a>
 
+    <section class="panel" id="recPanel" hidden>
+    <h2>Recording</h2>
+    <p id="recStatus">Checking…</p>
+    <p id="recWarn" class="error" hidden>
+      ⚠ This interview is not being recorded. Participants have agreed to a recording,
+      so retry the recording or explicitly choose to continue without it.
+    </p>
+    <div class="actions">
+      <button id="recRetry" type="button" hidden>Retry recording</button>
+      <button id="recWaive" type="button" class="danger" hidden>Continue without recording</button>
+    </div>
+    </section>
   <section class="panel">
     <h2 id="ivTitle">Interview</h2>
     <div id="ivWhen"></div>
@@ -54,5 +66,6 @@
 <script src="../JS/admin.js"></script>
 <script src="../JS/call.js"></script>
 <script src="../JS/hostroom.js"></script>
+<script src="../JS/hostrecording.js"></script>
 </body>
 </html>
