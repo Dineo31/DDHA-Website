@@ -6,8 +6,8 @@ import { startRecording } from '../recording.js';
 
 const router = Router();
 
-const wrap = (fn) => (req, res) =>
-  fn(req, res).catch((err) => {
+const wrap = (fn) => (req, res, next) =>
+  fn(req, res, next).catch((err) => {
     console.error('recordings route error:', err);
     res.status(500).json({ error: 'Server error' });
   });
