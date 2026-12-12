@@ -33,8 +33,7 @@
         text = 'Recording failed' + (cur.error_message ? ': ' + cur.error_message : '.');
         problem = live;
       }
-      el('recStatus').textContent = text;
-
+            el('recStatus').textContent = text + (lastError ? ' — ' + lastError : '');
       const needsAction = live && !r.waived && problem;
       el('recWarn').hidden = !needsAction;
       el('recRetry').hidden = !needsAction;
