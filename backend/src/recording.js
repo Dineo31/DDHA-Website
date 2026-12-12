@@ -79,3 +79,53 @@ export async function startRecording(iv, actorType = 'system', actorId = null) {
     return fail('Could not start the recording: ' + err.message);
   }
 }
+
+// Safety net: settle recordings whose webhook never arrived, using the storage bucket itself
+export async function reconcileRecordings() {
+  const { data: recs, error } = await supabase
+    .from('recordings')
+    .select('id, interview_id, status, storage_path, interviews(status)')
+    .in('status', ['starting', 'recording', 'processing']);
+  if (error) throw error;
+
+  const bucket = process.env.RECORDING_S3_BUCKET || 'recordings';
+
+  for (const r of recs || []) {
+    const interview = Array.isArray(r.interviews) ? r.interviews[0] : r.interviews;
+    if (!interview || interview.status === 'live') continue; // still going
+
+    const slash = r.storage_path.lastIndexOf('/');
+    const folder = r.storage_path.slice(0, slash);
+    const name = r.storage_path.slice(slash + 1);
+
+    const { data: files } = await supabase.storage.from(bucket).list(folder);
+    const file = (files || []).find((f) => f.name === name);
+
+    if (file) {
+      await supabase.from('recordings').update({
+        status: 'completed',
+        completed_at: new Date().toISOString(),
+        size_bytes: Number(file.metadata?.size || 0) || null
+      }).eq('id', r.id).in('status', ['starting', 'recording', 'processing']);
+      await logEvent(r.interview_id, 'system', null, 'recording_completed',
+        { source: 'storage_check' });
+      continue;
+    }
+
+    // No file yet: only give up 10 minutes after the interview ended
+    const { data: ev } = await supabase
+      .from('interview_events').select('created_at')
+      .eq('interview_id', r.interview_id).eq('event_type', 'interview_ended')
+      .order('created_at', { ascending: false }).limit(1);
+    const endedAt = ev?.[0] ? new Date(ev[0].created_at).getTime() : null;
+    if (endedAt && Date.now() - endedAt > 10 * 60000) {
+      await supabase.from('recordings').update({
+        status: 'failed',
+        error_message: 'No recording file was found 10 minutes after the interview ended.',
+        completed_at: new Date().toISOString()
+      }).eq('id', r.id).in('status', ['starting', 'recording', 'processing']);
+      await logEvent(r.interview_id, 'system', null, 'recording_failed',
+        { source: 'storage_check' });
+    }
+  }
+  }
