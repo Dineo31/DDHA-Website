@@ -9,6 +9,12 @@ if (inviteInfo) {
   const nameInput = document.getElementById('name');
   const token = location.hash.slice(1);
   let pollTimer = null;
+  setTimeout(() => {
+    if (!loadState.hidden && loadState.textContent.startsWith('Checking')) {
+      loadState.textContent =
+        'Still connecting… the server may be waking up. This can take up to a minute.';
+    }
+  }, 6000);
 
   const fmt = (iso) => new Date(iso).toLocaleString('en-GB', {
     timeZone: 'Africa/Maseru', dateStyle: 'medium', timeStyle: 'short'
