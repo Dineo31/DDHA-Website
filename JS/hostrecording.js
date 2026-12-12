@@ -43,15 +43,17 @@
   }
 
   // Called by hostroom.js right after the Agency joins the call
+    let lastError = '';
   window.ensureRecording = async function () {
+    lastError = '';
+    el('recStatus').textContent = 'Starting…';
     try {
       await api(base + '/start', { method: 'POST' });
     } catch (err) {
-      el('recStatus').textContent = err.message;
+      lastError = err.message;
     }
     refresh();
   };
-
   el('recRetry').onclick = () => window.ensureRecording();
   el('recWaive').onclick = async () => {
     if (!confirm('Continue WITHOUT a recording? Participants agreed to be recorded. This choice will be logged.')) return;
