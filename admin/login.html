@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency Login | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+</head>
+<body>
+  <main class="card">
+  <h1>Agency Login</h1>
+  <form id="loginForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" required autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <button type="submit">Log in</button>
+    <p id="message" role="alert"></p>
+  </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../JS/config.js"></script>
+  <script src="../JS/admin.js"></script>
+</body>
+</html>
