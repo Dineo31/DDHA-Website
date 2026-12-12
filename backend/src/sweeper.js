@@ -44,4 +44,3 @@ export function startSweeper() {
   setTimeout(purge, 60000);
   setInterval(purge, 6 * 60 * 60 * 1000);
 }
-}
