@@ -206,7 +206,9 @@ if (pageName === 'dashboard') {
   initPage().then((ok) => {
     if (!ok) return;
     loadInterviews();
+        
     if (typeof loadApprovals === 'function') loadApprovals();
+    if (typeof loadRecentRecordings === 'function') loadRecentRecordings();
   });
 }
 if (pageName === 'schedule') initPage().then((ok) => ok && setupScheduleForm());
