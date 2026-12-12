@@ -64,6 +64,7 @@ const Call = {
     room.startAudio().catch(() => {});
 
     await room.connect(url, token);
+    this.keepAwake();
 
     let micBlocked = false;
     try {
@@ -212,7 +213,26 @@ const Call = {
     this.emit();
   },
 
+    // Keep the phone screen on during the call (where the browser supports it)
+  async keepAwake() {
+    if (!('wakeLock' in navigator)) return;
+    const acquire = async () => {
+      try { this.wake = await navigator.wakeLock.request('screen'); } catch {}
+    };
+    await acquire();
+    if (!this.wakeBound) {
+      this.wakeBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && this.room &&
+            this.room.state === 'connected') acquire();
+      });
+    }
+  },
+
   startAudio() { return this.room.startAudio(); },
 
-  leave() { if (this.room) this.room.disconnect(); }
+    leave() {
+    if (this.wake) { try { this.wake.release(); } catch {} }
+    if (this.room) this.room.disconnect();
+    }
 };
