@@ -29,9 +29,19 @@ async function sweep() {
   }
 }
 
+let tick = 0;
 export function startSweeper() {
-  setInterval(
-    () => sweep().catch((err) => console.error('sweeper error:', err.message)),
-    10000
-  );
+  setInterval(() => {
+    sweep().catch((err) => console.error('sweeper error:', err.message));
+    if (++tick % 6 === 0) {
+      reconcileRecordings().catch((err) => console.error('reconcile error:', err.message));
+    }
+  }, 10000);
+
+  // Retention: shortly after start-up, then every 6 hours
+  const purge = () => purgeExpiredRecordings()
+    .catch((err) => console.error('retention error:', err.message));
+  setTimeout(purge, 60000);
+  setInterval(purge, 6 * 60 * 60 * 1000);
+}
 }
