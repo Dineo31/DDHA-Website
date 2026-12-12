@@ -35,6 +35,7 @@ const Call = {
       .on(LK.RoomEvent.ActiveSpeakersChanged, refresh)
       .on(LK.RoomEvent.ConnectionStateChanged, refresh)
       .on(LK.RoomEvent.AudioPlaybackStatusChanged, refresh)
+      .on(LK.RoomEvent.RecordingStatusChanged, refresh)
       .on(LK.RoomEvent.TrackPublished, (pub) => {
         if (this.audioOnly && pub.kind === 'video') pub.setSubscribed(false);
         refresh();
@@ -83,6 +84,7 @@ const Call = {
       quality: lp.connectionQuality,
       canPlayAudio: room.canPlaybackAudio,
       micOn: lp.isMicrophoneEnabled,
+      recording: room.isRecording,
       camOn: lp.isCameraEnabled,
       audioOnly: this.audioOnly,
       note: this.note,
@@ -167,6 +169,7 @@ const Call = {
       ui.data.textContent = snap.audioOnly ? 'Allow video again' : 'Audio-only mode';
     }
     if (ui.note) ui.note.textContent = snap.note;
+    if (ui.rec) ui.rec.hidden = !snap.recording;
 
     ui.list.replaceChildren();
     for (const p of snap.participants) {
