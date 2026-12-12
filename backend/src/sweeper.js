@@ -1,5 +1,7 @@
 import { supabase } from './supabase.js';
 import { endInterview, hostIsPresent } from './interviewControl.js';
+import { purgeExpiredRecordings } from './retention.js';
+import { reconcileRecordings } from './recording.js';
 
 const HOST_GRACE_MS = 60000;
 
