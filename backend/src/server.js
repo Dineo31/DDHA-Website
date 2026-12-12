@@ -10,6 +10,7 @@ import hostControlRoutes from './routes/hostControls.js';
 import webhookRoutes from './routes/webhooks.js';
 import { startSweeper } from './sweeper.js';
 import recordingRoutes from './routes/recordings.js';
+import recordingsAdminRoutes from './routes/recordingsAdmin.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -38,6 +39,7 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api', invitationRoutes);
 app.use('/api', joinRequestRoutes);
 app.use('/api', recordingRoutes);
+app.use('/api', recordingsAdminRoutes);
 app.use('/api', roomRoutes);
 app.use('/api', hostControlRoutes);
 app.use('/api', webhookRoutes);
