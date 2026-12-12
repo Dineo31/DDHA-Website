@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recordings | DDHA</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dashboard" data-page="recordings">
+<header class="topbar">
+  <strong>DDHA Interviews</strong>
+  <span><span id="agentName"></span> · <button id="logoutBtn" class="link">Log out</button></span>
+</header>
+<p id="pageError" class="error"></p>
+
+<main id="page" class="page" hidden>
+  <a href="dashboard.html">← Back to dashboard</a>
+  <section class="panel">
+    <h2>Recordings</h2>
+    <p class="note">Recordings are kept for 6 months, then deleted automatically.
+      Only administrators can delete one earlier.</p>
+    <div id="recList"><p class="empty">Loading…</p></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/config.js"></script>
+<script src="../JS/admin.js"></script>
+<script src="../JS/recordings.js"></script>
+</body>
+</html>
